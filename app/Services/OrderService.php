@@ -11,6 +11,7 @@ use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
@@ -20,6 +21,15 @@ final class OrderService
     private const ORDER_NUMBER_ALPHABET = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
     private const ORDER_NUMBER_SUFFIX_LENGTH = 6;
+
+    public function list(): Collection
+    {
+        return Order::query()
+            ->with('items')
+            ->orderByDesc('created_at')
+            ->orderByDesc('id')
+            ->get();
+    }
 
     public function calculateSubtotal(int $unitPrice, int $quantity): int
     {
