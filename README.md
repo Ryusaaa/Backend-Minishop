@@ -113,10 +113,13 @@ Detail contoh request & response tersedia di [docs/API.md](docs/API.md).
 
 | Method | Path | Keterangan |
 | --- | --- | --- |
-| `GET` | `/api/categories` | Daftar kategori terurut alfabetis |
+| `GET` | `/api/categories` | Daftar kategori terurut alfabetis beserta `products_count` |
 | `GET` | `/api/products?search=&category=` | Daftar produk terbaru dengan pencarian `ILIKE` dan filter slug kategori |
 | `GET` | `/api/products/{product}` | Detail produk |
 | `POST` | `/api/orders` | Checkout keranjang dan pengurangan stok atomik |
+| `POST` | `/api/admin/categories` | Tambah kategori baru (slug otomatis dari nama jika kosong) |
+| `PUT` | `/api/admin/categories/{category}` | Ubah kategori |
+| `DELETE` | `/api/admin/categories/{category}` | Hapus kategori (ditolak `422` jika masih memiliki produk) |
 | `POST` | `/api/admin/products` | Tambah produk baru |
 | `PUT` | `/api/admin/products/{product}` | Perbarui produk |
 | `DELETE` | `/api/admin/products/{product}` | Hapus produk (tetap mempertahankan snapshot order lama) |

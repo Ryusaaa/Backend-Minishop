@@ -232,7 +232,15 @@ Mengembalikan JSON error standar.
 
 ---
 
-## 8. Admin: Unggah Gambar Produk
+## 8. Admin: Kelola Kategori
+
+- `POST /api/admin/categories` (`{ "name": "Audio Studio", "slug": "audio-studio" }`, `slug` opsional) -> `201 Created`
+- `PUT /api/admin/categories/{category}` -> `200 OK` / `422` / `404`
+- `DELETE /api/admin/categories/{category}` -> `200 OK` `{ "data": { "deleted": true } }`, atau `422` jika kategori masih digunakan oleh produk.
+
+---
+
+## 9. Admin: Unggah Gambar Produk
 
 `POST /api/admin/uploads/image`
 
