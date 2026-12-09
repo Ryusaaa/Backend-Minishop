@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Data\ProductPayload;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
@@ -33,5 +34,38 @@ final class ProductService
         }
 
         return $query->orderByDesc('created_at')->orderByDesc('id')->get();
+    }
+
+    public function create(ProductPayload $payload): Product
+    {
+        $product = Product::query()->create([
+            'category_id' => $payload->categoryId,
+            'name' => $payload->name,
+            'description' => $payload->description,
+            'price' => $payload->price,
+            'image_url' => $payload->imageUrl,
+            'stock' => $payload->stock,
+        ]);
+
+        return $product->load('category');
+    }
+
+    public function update(Product $product, ProductPayload $payload): Product
+    {
+        $product->update([
+            'category_id' => $payload->categoryId,
+            'name' => $payload->name,
+            'description' => $payload->description,
+            'price' => $payload->price,
+            'image_url' => $payload->imageUrl,
+            'stock' => $payload->stock,
+        ]);
+
+        return $product->load('category');
+    }
+
+    public function delete(Product $product): void
+    {
+        $product->delete();
     }
 }
