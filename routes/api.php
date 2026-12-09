@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/categories', [CategoryController::class, 'index']);
 Route::get('/products', [ProductController::class, 'index']);
 Route::get('/products/{product}', [ProductController::class, 'show']);
+Route::post('/orders', [OrderController::class, 'store']);
 
 Route::prefix('admin')->group(function (): void {
     Route::post('/products', [AdminProductController::class, 'store']);
