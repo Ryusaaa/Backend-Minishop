@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.github
+.neon
+coverage
+node_modules
+tests
+vendor

@@ -159,3 +159,15 @@ Checkout dijalankan di dalam satu `DB::transaction` pada `OrderService`:
 - Endpoint `/api/admin/*` belum memiliki lapisan autentikasi/otorisasi (sesuai ruang lingkup study case).
 - Daftar produk dan daftar order belum menggunakan pagination karena skala katalog awal masih kecil.
 - Checkout langsung menetapkan status order menjadi `completed` tanpa integrasi payment gateway.
+- Pada deployment serverless/container Vercel, file yang diunggah lewat `POST /api/admin/uploads/image` ke disk `public` bersifat sementara (ephemeral); gunakan `image_url` eksternal atau object storage terpisah untuk produksi.
+
+## Deployment (Vercel + Neon PostgreSQL)
+
+Konfigurasi container Vercel disediakan melalui `Dockerfile.vercel` (FrankenPHP + Caddy), `Caddyfile`, `vercel.json`, dan `.dockerignore` dengan `trustProxies(at: '*')` pada [bootstrap/app.php](bootstrap/app.php).
+
+1. Siapkan `.env.remote` berisi `DB_URL` direct Neon PostgreSQL (`DB_SSLMODE=require`), lalu jalankan migrasi & seeder dari lokal:
+   ```bash
+   php artisan migrate:fresh --seed --force --env=remote
+   ```
+2. Import repo ke Vercel dan set Environment Variables (`APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL`, `FRONTEND_URL`, `DB_CONNECTION=pgsql`, `DB_URL` pooled Neon, `DB_SSLMODE=require`, `LOG_CHANNEL=stderr`, `SESSION_DRIVER=array`, `CACHE_STORE=array`, `QUEUE_CONNECTION=sync`).
+3. Setelah frontend terdeploy di Vercel, perbarui `FRONTEND_URL` pada environment variable backend lalu redeploy agar header CORS sesuai origin produksi.
