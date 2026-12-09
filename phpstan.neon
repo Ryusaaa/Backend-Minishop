@@ -8,4 +8,6 @@ parameters:
     ignoreErrors:
         -
             identifier: missingType.generics
-            message: '#(HasFactory|HasMany|BelongsTo)#'
+            message: '#(HasFactory|HasMany|BelongsTo|Collection)#'
+        -
+            identifier: missingType.iterableValue
