@@ -232,7 +232,29 @@ Mengembalikan JSON error standar.
 
 ---
 
-## 8. Admin: Daftar Order
+## 8. Admin: Unggah Gambar Produk
+
+`POST /api/admin/uploads/image`
+
+Content-Type: `multipart/form-data` dengan field `image` (`jpg`, `jpeg`, `png`, `webp`, maks 2048 KB).
+
+### Response `201 Created`
+
+```json
+{
+  "data": {
+    "url": "http://localhost:8000/storage/products/example.webp"
+  }
+}
+```
+
+### Response `422 Unprocessable Entity`
+
+Mengembalikan JSON validasi standar apabila file kosong atau bukan gambar valid.
+
+---
+
+## 9. Admin: Daftar Order
 
 `GET /api/admin/orders`
 
@@ -242,7 +264,7 @@ Mengembalikan `{ "data": [ OrderResource, ... ] }` terurut dari order terbaru be
 
 ---
 
-## 9. Admin: Detail Order
+## 10. Admin: Detail Order
 
 `GET /api/admin/orders/{order}`
 

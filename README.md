@@ -51,6 +51,7 @@ Jalankan migrasi, seeder (4 kategori, 10 produk), dan server lokal:
 
 ```bash
 php artisan migrate --seed
+php artisan storage:link
 php artisan serve
 ```
 
@@ -119,6 +120,7 @@ Detail contoh request & response tersedia di [docs/API.md](docs/API.md).
 | `POST` | `/api/admin/products` | Tambah produk baru |
 | `PUT` | `/api/admin/products/{product}` | Perbarui produk |
 | `DELETE` | `/api/admin/products/{product}` | Hapus produk (tetap mempertahankan snapshot order lama) |
+| `POST` | `/api/admin/uploads/image` | Unggah gambar produk (`multipart/form-data`, maks 2 MB) |
 | `GET` | `/api/admin/orders` | Daftar order terbaru beserta item |
 | `GET` | `/api/admin/orders/{order}` | Detail order beserta item |
 

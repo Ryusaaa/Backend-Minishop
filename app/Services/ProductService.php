@@ -8,6 +8,9 @@ use App\Data\ProductPayload;
 use App\Models\Product;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 final class ProductService
 {
@@ -67,5 +70,16 @@ final class ProductService
     public function delete(Product $product): void
     {
         $product->delete();
+    }
+
+    public function storeImage(UploadedFile $file): string
+    {
+        $path = Storage::disk('public')->putFile('products', $file);
+
+        if ($path === false) {
+            throw new RuntimeException('Failed to store uploaded image.');
+        }
+
+        return url(Storage::url($path));
     }
 }
