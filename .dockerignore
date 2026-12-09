@@ -1,7 +1,8 @@
-.env
-.env.*
 .git
 .github
+.env
+.env.*
+!.env.example
 .neon
 coverage
 node_modules
