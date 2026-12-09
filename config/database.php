@@ -5,6 +5,15 @@ declare(strict_types=1);
 use Illuminate\Support\Str;
 use Pdo\Mysql;
 
+$pgsqlUrl = env('DB_URL') ?: (env('APP_ENV') === 'production' ? (env('DATABASE_URL') ?: env('POSTGRES_URL')) : null);
+$pgsqlEmulatePrepares = filter_var(
+    env(
+        'DB_EMULATE_PREPARES',
+        str_contains((string) ($pgsqlUrl ?: env('DB_HOST', '')), '-pooler'),
+    ),
+    FILTER_VALIDATE_BOOLEAN,
+);
+
 return [
 
     'default' => env('DB_CONNECTION', 'sqlite'),
@@ -65,7 +74,7 @@ return [
 
         'pgsql' => [
             'driver' => 'pgsql',
-            'url' => env('DB_URL') ?: (env('APP_ENV') === 'production' ? (env('DATABASE_URL') ?: env('POSTGRES_URL')) : null),
+            'url' => $pgsqlUrl,
             'host' => env('DB_HOST', '127.0.0.1'),
             'port' => env('DB_PORT', '5432'),
             'database' => env('DB_DATABASE', 'laravel'),
@@ -76,6 +85,9 @@ return [
             'prefix_indexes' => true,
             'search_path' => 'public',
             'sslmode' => env('DB_SSLMODE', 'prefer'),
+            'options' => extension_loaded('pdo_pgsql') && $pgsqlEmulatePrepares ? [
+                PDO::ATTR_EMULATE_PREPARES => true,
+            ] : [],
         ],
 
         'sqlsrv' => [
